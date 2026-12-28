@@ -1,12 +1,15 @@
+import os
+import secrets
+from pydantic import Field, field_validator
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    mongodb_url: str = "mongodb://localhost:27017"
-    database_name: str = "prok_db"
-    secret_key: str = "prok-secret-key-please-change"
+    mongodb_url: str = "mongodb://127.0.0.1:28017"
+    database_name: str = "prok_dev"
+    secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(48))
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
 
@@ -22,7 +25,12 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = []
 
-    model_config = SettingsConfigDict(env_file=".env")
+    @field_validator("secret_key")
+    @classmethod
+    def nonempty_key(cls, value: str) -> str:
+        return value or secrets.token_urlsafe(48)
+
+    model_config = SettingsConfigDict(env_file=os.getenv("PROK_ENV_FILE", ".env") or None)
 
 
 @lru_cache()

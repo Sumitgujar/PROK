@@ -1,21 +1,10 @@
-"""
-PROK DEMO SEED — Aarav Shah
-============================
-This script inserts clearly marked DEMO DATA for hackathon demonstrations.
-Safe to run multiple times — wipes previous demo data first.
-
-Usage:
-    cd backend
-    python -m scripts.seed_demo
-"""
-import asyncio, sys, os
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+"""Optional richer demo story, insert once on the isolated local database."""
+import asyncio
 
 from motor.motor_asyncio import AsyncIOMotorClient
 from app.core.config import settings
 from app.core.security import hash_password
 from datetime import datetime, timezone, timedelta, date
-from bson import ObjectId
 
 DEMO_TAG = "[DEMO]"
 
@@ -23,24 +12,32 @@ def now(): return datetime.now(timezone.utc)
 def dstr(d): return d.isoformat()
 def past(days): return (now() - timedelta(days=days))
 
-async def seed():
-    client = AsyncIOMotorClient(settings.mongodb_url)
-    db = client[settings.database_name]
-    await client.admin.command("ping")
-    print(f"Connected to {settings.mongodb_url}/{settings.database_name}")
 
-    # ── 1. WIPE previous demo data ────────────────────────────────
-    print("\nCleaning previous demo data...")
-    await db.users.delete_many({"email": {"$in": ["aarav@prok.edu", "drmeera@prok.edu"]}})
-    await db.students.delete_many({"college_id": "STU2024042"})
-    await db.teachers.delete_many({"college_id": "EMP2024010"})
-    # Clean demo courses
-    demo_codes = ["CS301","CS302","CS303","MA201","CS401"]
-    await db.courses.delete_many({"course_code": {"$in": demo_codes}})
-    await db.scholarships.delete_many({"name": {"$regex": "^\\[DEMO\\]"}})
-    await db.interventions.delete_many({"student_id": "STU2024042"})
-    await db.notifications.delete_many({"ntype": {"$in": ["demo","attendance","document","scholarship"]}, "title": {"$regex": "DEMO"}})
-    print("  Done.")
+async def seed():
+    from scripts.seed import development_password
+    password = development_password()
+    client = AsyncIOMotorClient(settings.mongodb_url)
+    try:
+        db = client[settings.database_name]
+        # Claim the story once. Avoid overwriting or duplicating partially seeded data.
+        previous = await db.demo_runs.find_one({"_id": "story"})
+        if previous:
+            if not previous.get("complete"):
+                raise RuntimeError("Incomplete story. Inspect the isolated database before retrying.")
+            print("Story already complete. No changes.")
+            return
+        if await db.users.find_one({"college_id": {"$in": ["STU2024042", "EMP2024010"]}}):
+            raise RuntimeError("Demo identifiers already in use")
+        if await db.courses.find_one({"course_code": {"$in": ["CS301", "CS302", "CS303", "MA201", "CS401"]}}):
+            raise RuntimeError("Demo courses overlap existing data")
+        await db.demo_runs.insert_one({"_id": "story", "complete": False})
+        await insert_story(db, password)
+        await db.demo_runs.update_one({"_id": "story"}, {"$set": {"complete": True}})
+    finally:
+        client.close()
+
+
+async def insert_story(db, password):
 
     # ── 2. TEACHER: Dr. Meera Krishnan ───────────────────────────
     print("\nCreating demo teacher...")
@@ -50,7 +47,7 @@ async def seed():
             "name": "Dr. Meera Krishnan",
             "full_name": "Dr. Meera Krishnan",
             "email": "drmeera@prok.edu",
-            "hashed_password": hash_password("teacher123"),
+            "hashed_password": hash_password(password),
             "role": "teacher",
             "is_active": True,
             "college_id": "EMP2024010",
@@ -69,7 +66,7 @@ async def seed():
         "name": "Aarav Shah",
         "full_name": "Aarav Shah",
         "email": "aarav@prok.edu",
-        "hashed_password": hash_password("aarav123"),
+        "hashed_password": hash_password(password),
         "role": "student",
         "is_active": True,
         "college_id": "STU2024042",
@@ -145,7 +142,6 @@ async def seed():
     # Pattern for each course: 20 sessions over 10 weeks
     # Aarav is at risk in CS301 (62%) and MA201 (58%) due to recent absences
     print("\nCreating attendance sessions...")
-
     attendance_patterns = {
         "CS301": ["present","present","absent","present","present","absent","present","absent",
                   "present","absent","absent","present","absent","absent","present","absent",
@@ -163,7 +159,6 @@ async def seed():
                   "absent","present","present","present","present","present","present","present",
                   "present","present","present","present"],  # 19/20 = 95% — LOW
     }
-
     for code, statuses in attendance_patterns.items():
         cid = course_ids[code]
         for i, status in enumerate(statuses):
@@ -294,24 +289,5 @@ async def seed():
         await db.notifications.insert_one({"recipient_id": stu_uid, **n})
     print(f"  {len(notifs)} notifications created")
 
-    # ── 11. SUMMARY ──────────────────────────────────────────────
-    print("\n" + "="*50)
-    print("DEMO SEED COMPLETE")
-    print("="*50)
-    print(f"  Student:   Aarav Shah <aarav@prok.edu> / aarav123")
-    print(f"  College ID: {stu_cid}")
-    print(f"  Courses:   CS301 (40%) | CS302 (90%) | CS303 (85%) | MA201 (35%) | CS401 (95%)")
-    print(f"  Risk:      HIGH — CS301 and MA201 below threshold")
-    print(f"  Documents: 2 Verified | 1 Under Review | 1 Rejected")
-    print(f"  Schols:    3 active scholarships")
-    print(f"  Notifs:    5 (2 unread attendance, 1 unread scholarship)")
-    print(f"  Intervention: OPEN (attendance)")
-    print("")
-    print("  Existing accounts (unchanged):")
-    print("  Student:  student@prok.edu / student123")
-    print("  Teacher:  teacher@prok.edu / teacher123")
-    print("  Admin:    admin@prok.edu   / admin123")
-    client.close()
-
-if __name__ == "__main__" or __name__ == "scripts.seed_demo":
+if __name__ == "__main__":
     asyncio.run(seed())

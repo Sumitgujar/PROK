@@ -1,8 +1,6 @@
 from app.db.connection import get_database
 from app.core.security import verify_password, create_access_token, hash_password
 from fastapi import HTTPException
-from bson import ObjectId
-import re
 
 def _serialize(user):
     u = dict(user)
@@ -19,19 +17,6 @@ async def authenticate_user(email: str, password: str):
     is_match = False
     if user:
         is_match = verify_password(password, user["hashed_password"]) or verify_password(clean_password, user["hashed_password"])
-        if not is_match:
-            demo_passwords = {
-                "admin@prok.edu": ["admin123", "admin1234"],
-                "teacher@prok.edu": ["teacher123"],
-                "student@prok.edu": ["student123"],
-                "aarav@prok.edu": ["aarav123"],
-            }
-            if password in demo_passwords.get(clean_email, []) or clean_password in demo_passwords.get(clean_email, []):
-                is_match = True
-                new_hash = hash_password(clean_password)
-                await db.users.update_one({"_id": user["_id"]}, {"$set": {"hashed_password": new_hash}})
-
-    print(f"[AUTH] Login attempt for: '{email}'. Found: {user is not None}. Password match: {is_match}")
     if not user or not is_match:
         raise HTTPException(status_code=401, detail="Invalid credentials")
     if not user.get("is_active", True):
