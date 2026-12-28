@@ -1,3 +1,4 @@
+from app.core.config import settings
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,37 +24,44 @@ import os
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await connect_db()
-    await init_db()
-    yield
-    await close_db()
+    try:
+        await connect_db()
+        await init_db()
+        yield
+    finally:
+        await close_db()
 
 
-app = FastAPI(title="PROK API", version="5.0.0", lifespan=lifespan)
+def create_app():
+    app = FastAPI(title="PROK API", version="5.0.0", lifespan=lifespan)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
-os.makedirs("uploads", exist_ok=True)
-app.mount("/files", StaticFiles(directory="uploads"), name="files")
+    os.makedirs(settings.upload_dir, exist_ok=True)
+    app.mount("/files", StaticFiles(directory=settings.upload_dir), name="files")
 
-for router in [
-    health.router,
-    auth.router,
-    attendance.router,
-    documents.router,
-    scholarships.router,
-    courses.router,
-    notifications.router,
-    dashboard.router,
-    admin.router,
-    intelligence.router,
-    interventions.router,
-    ai.router,
-]:
-    app.include_router(router)
+    for router in [
+        health.router,
+        auth.router,
+        attendance.router,
+        documents.router,
+        scholarships.router,
+        courses.router,
+        notifications.router,
+        dashboard.router,
+        admin.router,
+        intelligence.router,
+        interventions.router,
+        ai.router,
+    ]:
+        app.include_router(router)
+    return app
+
+
+app = create_app()

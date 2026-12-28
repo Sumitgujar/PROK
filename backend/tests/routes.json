@@ -1,0 +1,162 @@
+{
+  "/": [
+    "get"
+  ],
+  "/admin/documents": [
+    "get"
+  ],
+  "/admin/documents/{doc_id}/reject": [
+    "post"
+  ],
+  "/admin/documents/{doc_id}/verify": [
+    "post"
+  ],
+  "/admin/scholarship-applications": [
+    "get"
+  ],
+  "/admin/scholarship-applications/{app_id}/review": [
+    "post"
+  ],
+  "/admin/stats": [
+    "get"
+  ],
+  "/admin/students": [
+    "get",
+    "post"
+  ],
+  "/admin/students/{user_id}": [
+    "delete"
+  ],
+  "/ai/chat": [
+    "post"
+  ],
+  "/attendance/courses/{course_id}/history": [
+    "get"
+  ],
+  "/attendance/courses/{course_id}/students": [
+    "get"
+  ],
+  "/attendance/mark": [
+    "post"
+  ],
+  "/attendance/sessions/today": [
+    "get"
+  ],
+  "/attendance/sessions/{session_id}/records": [
+    "get"
+  ],
+  "/attendance/student/summary": [
+    "get"
+  ],
+  "/attendance/teacher/courses": [
+    "get"
+  ],
+  "/auth/login": [
+    "post"
+  ],
+  "/auth/me": [
+    "get"
+  ],
+  "/auth/register": [
+    "post"
+  ],
+  "/courses/": [
+    "get",
+    "post"
+  ],
+  "/courses/enroll": [
+    "post"
+  ],
+  "/courses/my-enrollments": [
+    "get"
+  ],
+  "/courses/profile": [
+    "get",
+    "put"
+  ],
+  "/courses/recommendations": [
+    "get"
+  ],
+  "/courses/{course_id}": [
+    "delete"
+  ],
+  "/dashboard/student": [
+    "get"
+  ],
+  "/documents/all": [
+    "get"
+  ],
+  "/documents/my": [
+    "get"
+  ],
+  "/documents/upload": [
+    "post"
+  ],
+  "/documents/{doc_id}/reject": [
+    "post"
+  ],
+  "/documents/{doc_id}/verify": [
+    "post"
+  ],
+  "/health": [
+    "get"
+  ],
+  "/intelligence/admin/overview": [
+    "get"
+  ],
+  "/intelligence/attendance/recovery": [
+    "get",
+    "post"
+  ],
+  "/intelligence/attendance/risk": [
+    "get"
+  ],
+  "/intelligence/courses/recommendations": [
+    "get"
+  ],
+  "/intelligence/scholarships/matches": [
+    "get"
+  ],
+  "/interventions/": [
+    "get",
+    "post"
+  ],
+  "/interventions/{intervention_id}": [
+    "get",
+    "put"
+  ],
+  "/interventions/{intervention_id}/status": [
+    "patch"
+  ],
+  "/notifications/": [
+    "get"
+  ],
+  "/notifications/mark-all-read": [
+    "post"
+  ],
+  "/notifications/{notification_id}/read": [
+    "post"
+  ],
+  "/ready": [
+    "get"
+  ],
+  "/scholarships/": [
+    "get",
+    "post"
+  ],
+  "/scholarships/applications": [
+    "get"
+  ],
+  "/scholarships/applications/{app_id}/review": [
+    "post"
+  ],
+  "/scholarships/apply": [
+    "post"
+  ],
+  "/scholarships/my-applications": [
+    "get"
+  ],
+  "/scholarships/{scholarship_id}": [
+    "delete"
+  ]
+}

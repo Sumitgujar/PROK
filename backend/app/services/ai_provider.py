@@ -2,18 +2,18 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
+from app.core.config import settings
 import urllib.error
 import urllib.request
 from abc import ABC, abstractmethod
 
 
-AI_TIMEOUT_SECONDS = int(os.getenv("AI_TIMEOUT_SECONDS", "15") or "15")
-AI_PROVIDER_URL = os.getenv("AI_PROVIDER_URL", "")
-AI_PROVIDER_API_KEY = os.getenv("AI_PROVIDER_API_KEY", "")
-AI_MODEL = os.getenv("AI_MODEL", "")
-LOCAL_AI_URL = os.getenv("LOCAL_AI_URL", "")
-LOCAL_AI_MODEL = os.getenv("LOCAL_AI_MODEL", "")
+AI_TIMEOUT_SECONDS = settings.ai_timeout_seconds
+AI_PROVIDER_URL = settings.ai_provider_url
+AI_PROVIDER_API_KEY = settings.ai_provider_api_key
+AI_MODEL = settings.ai_model
+LOCAL_AI_URL = settings.local_ai_url
+LOCAL_AI_MODEL = settings.local_ai_model
 
 
 class AiProviderError(Exception):

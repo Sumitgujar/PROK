@@ -1,32 +1,21 @@
-"""
-Development seed script.
-Creates 1 student, 1 teacher, and 1 admin user plus their profiles.
-
-Usage:
-    cd backend
-    python -m scripts.seed
-
-Safe to run multiple times — skips existing users.
-"""
+"""Insert-only synthetic accounts for local development and isolated tests."""
 import asyncio
-import sys
 import os
+import re
+from datetime import datetime, timezone
 
-# Allow running as: python -m scripts.seed from backend/
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from motor.motor_asyncio import AsyncIOMotorClient
+from app.db.connection import connect_db, get_database, close_db
+from app.db.init_db import init_db
 from app.core.config import settings
 from app.core.security import hash_password
 from app.models.user import UserRole
-from datetime import datetime
+
 
 
 SEED_USERS = [
     {
         "name": "Arjun Sharma",
         "email": "student@prok.edu",
-        "password": "student123",
         "role": UserRole.student.value,
         "college_id": "STU2024001",
         "profile_collection": "students",
@@ -42,7 +31,6 @@ SEED_USERS = [
     {
         "name": "Dr. Priya Nair",
         "email": "teacher@prok.edu",
-        "password": "teacher123",
         "role": UserRole.teacher.value,
         "college_id": "EMP2024001",
         "profile_collection": "teachers",
@@ -57,7 +45,6 @@ SEED_USERS = [
     {
         "name": "PROK Admin",
         "email": "admin@prok.edu",
-        "password": "admin123",
         "role": UserRole.admin.value,
         "college_id": "ADM2024001",
         "profile_collection": "admins",
@@ -70,51 +57,42 @@ SEED_USERS = [
 ]
 
 
-async def seed() -> None:
-    client = AsyncIOMotorClient(settings.mongodb_url)
-    db = client[settings.database_name]
-    now = datetime.utcnow()
 
-    print(f"\nConnecting to {settings.mongodb_url} / {settings.database_name}")
-    await client.admin.command("ping")
-    print("Connected.\n")
+def development_password():
+    password = os.environ.get("PROK_DEMO_PASSWORD", "")
+    if (settings.database_name != "prok_dev"
+            or not re.fullmatch(r"mongodb://127\.0\.0\.1:\d+", settings.mongodb_url)
+            or len(password) < 16):
+        raise RuntimeError("Use scripts/prok seed with the isolated development database")
+    return password
 
+
+async def seed_users(db, password):
+    now = datetime.now(timezone.utc)
     for entry in SEED_USERS:
-        existing = await db.users.find_one({"email": entry["email"]})
-        if existing:
-            print(f"  [SKIP] {entry['email']} already exists")
-            continue
+        identity = {"email": entry["email"], "college_id": entry["college_id"], "demo": True}
+        user = await db.users.find_one(identity)
+        if not user:
+            await db.users.update_one(identity, {"$setOnInsert": {
+                "name": entry["name"], "full_name": entry["name"],
+                "hashed_password": hash_password(password), "role": entry["role"],
+                "is_active": True, "created_at": now,
+            }}, upsert=True)
+            user = await db.users.find_one(identity)
+        await db[entry["profile_collection"]].update_one(
+            {"user_id": str(user["_id"])},
+            {"$setOnInsert": {**entry["profile"], "college_id": entry["college_id"],
+                              "created_at": now, "updated_at": now}}, upsert=True)
 
-        # Insert into users collection
-        user_doc = {
-            "name": entry["name"],
-            "email": entry["email"],
-            "hashed_password": hash_password(entry["password"]),
-            "role": entry["role"],
-            "is_active": True,
-            "college_id": entry["college_id"],
-            "created_at": now,
-        }
-        result = await db.users.insert_one(user_doc)
-        user_id = str(result.inserted_id)
 
-        # Insert extended profile
-        profile_doc = {
-            "user_id": user_id,
-            **entry["profile"],
-            "created_at": now,
-            "updated_at": now,
-        }
-        await db[entry["profile_collection"]].insert_one(profile_doc)
-
-        print(f"  [CREATED] {entry['role']:8s}  {entry['email']}  /  password: {entry['password']}")
-
-    client.close()
-    print("\nSeeding complete.")
-    print("\nDemo accounts:")
-    print("  student@prok.edu   /  student123")
-    print("  teacher@prok.edu   /  teacher123")
-    print("  admin@prok.edu     /  admin123")
+async def seed():
+    password = development_password()
+    try:
+        await connect_db()
+        await init_db()
+        await seed_users(get_database(), password)
+    finally:
+        await close_db()
 
 
 if __name__ == "__main__":
