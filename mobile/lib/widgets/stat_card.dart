@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prok_mobile/theme/app_theme.dart';
 
 class ProkCard extends StatelessWidget {
@@ -39,7 +39,7 @@ class StatCard extends StatelessWidget {
       decoration: BoxDecoration(color: ProkColors.white, borderRadius: ProkRadius.lg, border: Border.all(color: ProkColors.neutral200)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(width: 36, height: 36,
-          decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: ProkRadius.sm),
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: ProkRadius.sm),
           child: Icon(icon, size: 18, color: color)),
         const SizedBox(height: 10),
         Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: color, letterSpacing: -0.5)),
