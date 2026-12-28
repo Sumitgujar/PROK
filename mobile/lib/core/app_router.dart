@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prok_mobile/core/constants.dart';
 import 'package:prok_mobile/screens/splash_screen.dart';
 import 'package:prok_mobile/screens/login_screen.dart';
