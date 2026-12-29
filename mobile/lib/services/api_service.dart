@@ -22,13 +22,9 @@ class ApiService {
     final headers = <String, String>{'Content-Type': 'application/json'};
     if (auth) {
       final token = await getToken();
-<<<<<<< HEAD
-      if (token != null) headers['Authorization'] = 'Bearer $token';
-=======
       if (token != null && token.isNotEmpty) {
         headers['Authorization'] = 'Bearer $token';
       }
->>>>>>> master
     }
     return headers;
   }
@@ -68,20 +64,9 @@ class ApiService {
     Object? lastError;
     for (var attempt = 0; attempt <= retries; attempt++) {
       try {
-<<<<<<< HEAD
-        final res = await http.get(
-          Uri.parse('$baseUrl$path'),
-          headers: await _headers(),
-        ).timeout(_timeout);
-        return _parse(res);
-      } on Exception catch (e) {
-        last = e;
-        if (!_isRetryable(e) || i == retries) rethrow;
-        await Future.delayed(Duration(milliseconds: 500 * (i + 1)));
-=======
         final response = await http
             .get(
-              Uri.parse('${ApiConfig.baseUrl}$path'),
+              Uri.parse('$baseUrl$path'),
               headers: await _headers(),
             )
             .timeout(_timeout);
@@ -90,7 +75,6 @@ class ApiService {
         lastError = error;
         if (!_isRetryable(error) || attempt == retries) rethrow;
         await Future.delayed(Duration(milliseconds: 400 * (attempt + 1)));
->>>>>>> master
       }
     }
     throw Exception(lastError?.toString() ?? 'Request failed.');
@@ -105,21 +89,9 @@ class ApiService {
     Object? lastError;
     for (var attempt = 0; attempt <= retries; attempt++) {
       try {
-<<<<<<< HEAD
-        final res = await http.post(
-          Uri.parse('$baseUrl$path'),
-          headers: await _headers(auth: auth),
-          body: jsonEncode(body),
-        ).timeout(_timeout);
-        return _parse(res);
-      } on Exception catch (e) {
-        last = e;
-        if (!_isRetryable(e) || i == retries) rethrow;
-        await Future.delayed(Duration(milliseconds: 500 * (i + 1)));
-=======
         final response = await http
             .post(
-              Uri.parse('${ApiConfig.baseUrl}$path'),
+              Uri.parse('$baseUrl$path'),
               headers: await _headers(auth: auth),
               body: jsonEncode(body),
             )
@@ -129,33 +101,15 @@ class ApiService {
         lastError = error;
         if (!_isRetryable(error) || attempt == retries) rethrow;
         await Future.delayed(Duration(milliseconds: 400 * (attempt + 1)));
->>>>>>> master
       }
     }
     throw Exception(lastError?.toString() ?? 'Request failed.');
   }
 
   Future<dynamic> put(String path, dynamic body) async {
-<<<<<<< HEAD
-    final res = await http.put(
-      Uri.parse('$baseUrl$path'),
-      headers: await _headers(),
-      body: jsonEncode(body),
-    ).timeout(_timeout);
-    return _parse(res);
-  }
-
-  Future<dynamic> patch(String path, dynamic body) async {
-    final res = await http.patch(
-      Uri.parse('$baseUrl$path'),
-      headers: await _headers(),
-      body: jsonEncode(body),
-    ).timeout(_timeout);
-    return _parse(res);
-=======
     final response = await http
         .put(
-          Uri.parse('${ApiConfig.baseUrl}$path'),
+          Uri.parse('$baseUrl$path'),
           headers: await _headers(),
           body: jsonEncode(body),
         )
@@ -166,13 +120,12 @@ class ApiService {
   Future<dynamic> patch(String path, dynamic body) async {
     final response = await http
         .patch(
-          Uri.parse('${ApiConfig.baseUrl}$path'),
+          Uri.parse('$baseUrl$path'),
           headers: await _headers(),
           body: jsonEncode(body),
         )
         .timeout(_timeout);
     return _parse(response);
->>>>>>> master
   }
 
   Future<dynamic> uploadFile(
@@ -181,18 +134,13 @@ class ApiService {
     Map<String, String> fields,
   ) async {
     final token = await getToken();
-<<<<<<< HEAD
-    final request = http.MultipartRequest('POST', Uri.parse('$baseUrl$path'));
-    if (token != null) request.headers['Authorization'] = 'Bearer $token';
-=======
     final request = http.MultipartRequest(
       'POST',
-      Uri.parse('${ApiConfig.baseUrl}$path'),
+      Uri.parse('$baseUrl$path'),
     );
     if (token != null && token.isNotEmpty) {
       request.headers['Authorization'] = 'Bearer $token';
     }
->>>>>>> master
     request.files.add(await http.MultipartFile.fromPath('file', filePath));
     request.fields.addAll(fields);
     final streamed = await request.send().timeout(_timeout);
