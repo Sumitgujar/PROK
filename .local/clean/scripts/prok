@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+umask 077
+mkdir -p .local
+export PROK_API_PORT="${PROK_API_PORT:-8000}" PROK_WEB_PORT="${PROK_WEB_PORT:-5173}" PROK_MONGO_PORT="${PROK_MONGO_PORT:-28017}"
+export PROK_ENV_FILE="" MONGODB_URL="mongodb://127.0.0.1:$PROK_MONGO_PORT" DATABASE_NAME=prok_dev
+export CORS_ORIGINS="[\"http://127.0.0.1:$PROK_WEB_PORT\",\"http://localhost:$PROK_WEB_PORT\"]"
+export VITE_API_URL="http://127.0.0.1:$PROK_API_PORT" UPLOAD_DIR="$PWD/.local/uploads"
+export AI_PROVIDER_URL="" LOCAL_AI_URL="" AI_PROVIDER_API_KEY=""
+export PATH="$PWD/.local/tools/sdk/flutter/bin:$PATH"
+if [[ -x .local/tools/jdk/bin/java ]]; then export JAVA_HOME="$PWD/.local/tools/jdk"; fi
+if [[ -d .local/tools/android/platforms/android-36 ]]; then export ANDROID_HOME="$PWD/.local/tools/android"; fi
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+export GRADLE_USER_HOME="$PWD/.local/gradle"
+compose=(docker compose -p prok-foundation -f compose.local.yaml)
+backend() { (cd backend && .venv-foundation/bin/python -m "$@"); }
+database() { "${compose[@]}" up -d --wait mongo; }
+case "${1:-}" in
+  setup)
+    bash backend/setup.sh
+    (cd web && npm ci --no-fund --no-audit)
+    ;;
+  db) database ;;
+  seed|story)
+    database
+    if [[ ! -f .local/demo-password ]]; then
+      (set -C; python3 -c 'import secrets;print(secrets.token_urlsafe())' >.local/demo-password)
+    fi
+    export PROK_DEMO_PASSWORD="$(<.local/demo-password)"
+    backend scripts.seed
+    (cd backend && .venv-foundation/bin/python -c 'from scripts.seed import SEED_USERS
+for entry in SEED_USERS:
+    print(entry["role"], entry["email"])') > .local/demo-accounts
+    if [[ $1 == story ]]; then backend scripts.seed_demo; fi
+    ;;
+  start)
+    python3 scripts/local.py check
+    database
+    if [[ ! -f .local/signing-key ]]; then
+      (set -C; python3 -c 'import secrets;print(secrets.token_urlsafe(48))' >.local/signing-key)
+    fi
+    export SECRET_KEY="$(<.local/signing-key)"
+    exec python3 scripts/local.py run
+    ;;
+  stop)
+    python3 scripts/local.py stop
+    "${compose[@]}" stop mongo
+    ;;
+  test|backend|web|mobile)
+    if [[ $1 == test || $1 == backend ]]; then backend pytest -q; fi
+    if [[ $1 == test || $1 == web ]]; then (cd web && npm test && npm run build); fi
+    if [[ $1 == test || $1 == mobile ]]; then
+      cd mobile
+      flutter pub get --enforce-lockfile
+      flutter analyze --no-pub
+      flutter test --no-pub
+      flutter build apk --debug --no-pub --dart-define=API_BASE_URL="$VITE_API_URL"
+    fi
+    ;;
+  phone)
+    adb reverse "tcp:$PROK_API_PORT" "tcp:$PROK_API_PORT"
+    cd mobile
+    exec flutter run --dart-define=API_BASE_URL="$VITE_API_URL"
+    ;;
+  *) echo 'Usage: scripts/prok setup|db|seed|story|start|stop|test|backend|web|mobile|phone'; exit 2 ;;
+esac

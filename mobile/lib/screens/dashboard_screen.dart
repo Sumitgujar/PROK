@@ -65,7 +65,11 @@ class DashboardScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+<<<<<<< HEAD
             Text('Welcome, ${user?.fullName ?? "User"} 👋',
+=======
+            Text('Welcome, ${user?.name ?? "User"} 👋',
+>>>>>>> master
                 style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             Text('Role: ${user?.role ?? ""}',
                 style: const TextStyle(color: Colors.grey, fontSize: 13)),

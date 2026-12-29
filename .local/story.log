@@ -1,0 +1,38 @@
+ Container prok-foundation-mongo-1 Running 
+ Container prok-foundation-mongo-1 Waiting 
+ Container prok-foundation-mongo-1 Healthy 
+
+Creating demo teacher...
+  Teacher ID: 6b300723ad0aea7a631ba92e
+
+Creating Aarav Shah...
+  Aarav UID: 6b300739a18453737d44cc2e, College ID: STU2024042
+
+Creating demo courses...
+  Course CS301: 6b300739a18453737d44cc30
+  Course CS302: 6b300739a18453737d44cc31
+  Course CS303: 6b300739a18453737d44cc32
+  Course MA201: 6b300739a18453737d44cc33
+  Course CS401: 6b300739a18453737d44cc34
+
+Enrolling Aarav...
+  Enrolled in 5 courses
+
+Creating attendance sessions...
+  100 attendance records created (5 courses x 20 sessions)
+
+Creating documents...
+  4 documents created
+
+Creating scholarships...
+  3 scholarships created
+
+Creating intervention record...
+  Intervention created
+
+Creating notifications...
+  5 notifications created
+ Container prok-foundation-mongo-1 Running 
+ Container prok-foundation-mongo-1 Waiting 
+ Container prok-foundation-mongo-1 Healthy 
+Story already started. Check demo_runs for completion.

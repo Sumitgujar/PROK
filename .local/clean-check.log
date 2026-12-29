@@ -1,0 +1,89 @@
+Using CPython 3.12.16
+Creating virtual environment at: .venv-foundation
+Activate with: source .venv-foundation/bin/activate
+Using Python 3.12.16 environment at: .venv-foundation
+Resolved 39 packages in 1.82s
+Installed 39 packages in 15ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + bcrypt==4.0.1
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + click==8.5.1
+ + cryptography==51.0.1
+ + dnspython==2.9.2
+ + ecdsa==0.19.2
+ + email-validator==2.4.0
+ + fastapi==0.141.1
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + idna==3.22
+ + iniconfig==2.3.1
+ + motor==3.7.1
+ + packaging==26.4
+ + passlib==1.7.4
+ + pluggy==1.7.0
+ + pyasn1==0.6.5
+ + pycparser==3.12
+ + pydantic==2.13.5
+ + pydantic-core==2.46.5
+ + pydantic-settings==2.15.0
+ + pygments==2.21.1
+ + pymongo==4.18.2
+ + pytest==8.4.2
+ + pytest-asyncio==1.2.0
+ + python-dotenv==1.2.3
+ + python-jose==3.5.0
+ + python-multipart==0.0.32
+ + rsa==4.9.1
+ + six==1.17.0
+ + starlette==1.11.2
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.54.0
+Using Python 3.12.16 environment at: .venv-foundation
+Checked 39 packages in 1ms
+All installed packages are compatible
+
+added 159 packages in 1s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+..........................                                               [100%]
+=============================== warnings summary ===============================
+.venv-foundation/lib/python3.12/site-packages/passlib/utils/__init__.py:854
+  /home/sumitgujar/PROK/.local/clean/backend/.venv-foundation/lib/python3.12/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 1 warning in 10.72s
+
+> prok-admin@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ shows API detail before transport message (0.809382ms)
+✔ formats ISO dates in the viewer locale (11.866768ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.821301
+
+> prok-admin@1.0.0 build
+> tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 109 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-D8ilMjOj.css   31.17 kB │ gzip:  5.81 kB
+dist/assets/index-DO5YsZ_1.js   323.97 kB │ gzip: 94.25 kB
+✓ built in 1.44s

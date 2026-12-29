@@ -1,0 +1,106 @@
+00:00 +0: loading /home/sumitgujar/PROK/mobile/test/api_service_test.dart
+lib/theme/app_theme.dart:99:24: Error: The argument type 'TabBarTheme' can't be assigned to the parameter type 'TabBarThemeData?'.
+ - 'TabBarTheme' is from 'package:flutter/src/material/tab_bar_theme.dart' ('../.local/tools/sdk/flutter/packages/flutter/lib/src/material/tab_bar_theme.dart').
+ - 'TabBarThemeData' is from 'package:flutter/src/material/tab_bar_theme.dart' ('../.local/tools/sdk/flutter/packages/flutter/lib/src/material/tab_bar_theme.dart').
+    tabBarTheme: const TabBarTheme(
+                       ^
+lib/screens/student/ask_prok_screen.dart:20:55: Error: The getter 'maxScrollExtent' isn't defined for the type 'ScrollController'.
+ - 'ScrollController' is from 'package:flutter/src/widgets/scroll_controller.dart' ('../.local/tools/sdk/flutter/packages/flutter/lib/src/widgets/scroll_controller.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'maxScrollExtent'.
+    if (_scroll.hasClients) _scroll.animateTo(_scroll.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+                                                      ^^^^^^^^^^^^^^^
+lib/screens/student/ask_prok_screen.dart:38:7: Error: Expected ';' after this.
+      ),
+      ^
+lib/screens/student/ask_prok_screen.dart:38:8: Error: Expected an identifier, but got ','.
+Try inserting an identifier before ','.
+      ),
+       ^
+lib/screens/student/ask_prok_screen.dart:38:8: Error: Unexpected token ';'.
+      ),
+       ^
+lib/screens/student/ask_prok_screen.dart:53:8: Error: Expected ';' after this.
+      ]),
+       ^
+lib/screens/student/ask_prok_screen.dart:53:9: Error: Expected an identifier, but got ','.
+Try inserting an identifier before ','.
+      ]),
+        ^
+lib/screens/student/ask_prok_screen.dart:53:9: Error: Unexpected token ';'.
+      ]),
+        ^
+lib/screens/student/ask_prok_screen.dart:54:5: Error: Expected an identifier, but got ')'.
+Try inserting an identifier before ')'.
+    );
+    ^
+lib/screens/student/ask_prok_screen.dart:53:9: Error: Expected ';' after this.
+      ]),
+        ^
+lib/screens/student/ask_prok_screen.dart:54:5: Error: Unexpected token ';'.
+    );
+    ^
+00:00 +0 -1: loading /home/sumitgujar/PROK/mobile/test/app_test.dart [E]
+  Failed to load "/home/sumitgujar/PROK/mobile/test/app_test.dart":
+  Compilation failed for testPath=/home/sumitgujar/PROK/mobile/test/app_test.dart: lib/theme/app_theme.dart:99:24: Error: The argument type 'TabBarTheme' can't be assigned to the parameter type 'TabBarThemeData?'.
+   - 'TabBarTheme' is from 'package:flutter/src/material/tab_bar_theme.dart' ('../.local/tools/sdk/flutter/packages/flutter/lib/src/material/tab_bar_theme.dart').
+   - 'TabBarThemeData' is from 'package:flutter/src/material/tab_bar_theme.dart' ('../.local/tools/sdk/flutter/packages/flutter/lib/src/material/tab_bar_theme.dart').
+      tabBarTheme: const TabBarTheme(
+                         ^
+  lib/screens/student/ask_prok_screen.dart:20:55: Error: The getter 'maxScrollExtent' isn't defined for the type 'ScrollController'.
+   - 'ScrollController' is from 'package:flutter/src/widgets/scroll_controller.dart' ('../.local/tools/sdk/flutter/packages/flutter/lib/src/widgets/scroll_controller.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'maxScrollExtent'.
+      if (_scroll.hasClients) _scroll.animateTo(_scroll.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+                                                        ^^^^^^^^^^^^^^^
+  lib/screens/student/ask_prok_screen.dart:38:7: Error: Expected ';' after this.
+        ),
+        ^
+  lib/screens/student/ask_prok_screen.dart:38:8: Error: Expected an identifier, but got ','.
+  Try inserting an identifier before ','.
+        ),
+         ^
+  lib/screens/student/ask_prok_screen.dart:38:8: Error: Unexpected token ';'.
+        ),
+         ^
+  lib/screens/student/ask_prok_screen.dart:53:8: Error: Expected ';' after this.
+        ]),
+         ^
+  lib/screens/student/ask_prok_screen.dart:53:9: Error: Expected an identifier, but got ','.
+  Try inserting an identifier before ','.
+        ]),
+          ^
+  lib/screens/student/ask_prok_screen.dart:53:9: Error: Unexpected token ';'.
+        ]),
+          ^
+  lib/screens/student/ask_prok_screen.dart:54:5: Error: Expected an identifier, but got ')'.
+  Try inserting an identifier before ')'.
+      );
+      ^
+  lib/screens/student/ask_prok_screen.dart:53:9: Error: Expected ';' after this.
+        ]),
+          ^
+  lib/screens/student/ask_prok_screen.dart:54:5: Error: Unexpected token ';'.
+      );
+      ^
+  .
+00:00 +0 -2: loading /home/sumitgujar/PROK/mobile/test/api_service_test.dart [E]
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 36:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1029:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/future_impl.dart 961:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 990:13               Future._propagateToListeners
+  dart:async/future_impl.dart 874:9                Future._propagateToListeners
+  dart:async/future_impl.dart 732:5                Future._completeWithValue
+  dart:async/future_impl.dart 816:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone.dart 474:14                      Zone.runGuarded
+  dart:async/zone.dart 604:18                      Zone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+00:00 +0 -2: /home/sumitgujar/PROK/mobile/test/api_service_test.dart: all HTTP methods build real URLs and send tokens only when needed
+00:00 +1 -2: Some tests failed.
+
+Failing tests:
+  /home/sumitgujar/PROK/mobile/test/api_service_test.dart: loading /home/sumitgujar/PROK/mobile/test/api_service_test.dart
+  /home/sumitgujar/PROK/mobile/test/app_test.dart: loading /home/sumitgujar/PROK/mobile/test/app_test.dart

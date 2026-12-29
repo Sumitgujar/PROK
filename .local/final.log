@@ -1,0 +1,50 @@
+..........................                                               [100%]
+=============================== warnings summary ===============================
+.venv-foundation/lib/python3.12/site-packages/passlib/utils/__init__.py:854
+  /home/sumitgujar/PROK/backend/.venv-foundation/lib/python3.12/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 1 warning in 10.09s
+
+> prok-admin@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ shows API detail before transport message (0.69717ms)
+✔ formats ISO dates in the viewer locale (22.423795ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.474783
+
+> prok-admin@1.0.0 build
+> tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 109 modules transformed.
+rendering chunks...
+computing gzip size...
+../.local/web-dist/index.html                   0.40 kB │ gzip:  0.27 kB
+../.local/web-dist/assets/index-D8ilMjOj.css   31.17 kB │ gzip:  5.81 kB
+../.local/web-dist/assets/index-DO5YsZ_1.js   323.97 kB │ gzip: 94.25 kB
+✓ built in 1.82s
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+Got dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing mobile...                                             
+No issues found! (ran in 6.5s)
+00:00 +0: loading /home/sumitgujar/PROK/mobile/test/api_service_test.dart
+00:00 +0: /home/sumitgujar/PROK/mobile/test/api_service_test.dart: all HTTP methods build real URLs and send tokens only when needed
+00:00 +1: /home/sumitgujar/PROK/mobile/test/app_test.dart: fresh launch reaches login without credentials
+00:01 +2: All tests passed!
+Running Gradle task 'assembleDebug'...                              3.9s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk

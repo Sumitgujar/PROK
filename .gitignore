@@ -8,3 +8,18 @@ dist/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Local development tools
+.local/tools/
+.local/gradle/
+
+# Flutter generated files
+mobile/build/
+mobile/.dart_tool/
+mobile/android/.gradle/
+mobile/android/local.properties
+
+# Dependencies and environment
+node_modules/
+.venv/
+.env

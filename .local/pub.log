@@ -1,0 +1,11 @@
+Resolving dependencies...
+Downloading packages...
++ cupertino_ui 1.1.8
++ flutter_localizations 0.0.0 from sdk flutter
++ intl 0.20.3
+  material_color_utilities 0.13.0 (0.13.1 available)
++ material_ui 1.14.0
+  test_api 0.7.14 (0.7.16 available)
+Changed 4 dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.

@@ -1,0 +1,4 @@
+00:00 +0: loading /home/sumitgujar/PROK/mobile/test/api_service_test.dart
+00:00 +0: /home/sumitgujar/PROK/mobile/test/api_service_test.dart: all HTTP methods build real URLs and send tokens only when needed
+00:04 +1: /home/sumitgujar/PROK/mobile/test/app_test.dart: fresh launch reaches login without credentials
+00:05 +2: All tests passed!
