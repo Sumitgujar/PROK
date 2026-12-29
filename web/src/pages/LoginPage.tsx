@@ -45,7 +45,7 @@ export default function LoginPage() {
             <input
               type="email" value={email} onChange={e => setEmail(e.target.value)}
               className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="admin@prok.edu" autoFocus />
+              placeholder="College email" autoFocus />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
@@ -61,19 +61,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800">
-          <div className="font-semibold mb-1">Admin Demo Credentials:</div>
-          <div className="flex justify-between items-center">
-            <code>admin@prok.edu / admin123</code>
-            <button
-              type="button"
-              onClick={() => { setEmail('admin@prok.edu'); setPassword('admin123'); setError(''); }}
-              className="px-2.5 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700 transition"
-            >
-              Auto-fill
-            </button>
-          </div>
-        </div>
 
         <p className="text-center text-xs text-gray-400 mt-4">Admin access only</p>
       </div>
