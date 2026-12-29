@@ -1,5 +1,5 @@
 
-import "package:flutter/material.dart";
+import "package:flutter/foundation.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "package:prok_mobile/models/user_model.dart";
 import "package:prok_mobile/services/api_service.dart";
@@ -13,7 +13,6 @@ class AuthProvider extends ChangeNotifier {
 
   final _api = ApiService();
   static const _tokenKey = "prok_token";
-  static const _userKey = "prok_user_role";
 
   Future<void> tryAutoLogin() async {
     final prefs = await SharedPreferences.getInstance();

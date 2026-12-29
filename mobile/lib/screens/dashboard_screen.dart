@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../core/constants.dart';
@@ -15,17 +14,17 @@ class _Module {
 
 const _modules = [
   _Module('Attendance', 'Track student & teacher attendance',
-      Icons.checklist_rtl, Color(0xFF6c63ff), AppRoutes.attendance),
+      Icons.checklist_rtl, Color(0xFF6c63ff), AppRoutes.studentAttendance),
   _Module('Documents', 'Upload & manage academic docs',
-      Icons.folder_open, Color(0xFF2196F3), AppRoutes.documents),
+      Icons.folder_open, Color(0xFF2196F3), AppRoutes.studentDocuments),
   _Module('Scholarships', 'AI-matched scholarship finder',
-      Icons.school, Color(0xFF4CAF50), AppRoutes.scholarships),
+      Icons.school, Color(0xFF4CAF50), AppRoutes.studentScholarships),
   _Module('Courses', 'Personalised course recommendations',
-      Icons.menu_book, Color(0xFFFF9800), AppRoutes.courses),
+      Icons.menu_book, Color(0xFFFF9800), AppRoutes.studentCourses),
   _Module('AI Guide', 'Your college personal assistant',
-      Icons.smart_toy, Color(0xFFE91E63), AppRoutes.dashboard),
+      Icons.smart_toy, Color(0xFFE91E63), AppRoutes.studentAskProk),
   _Module('Analytics', 'Admin dashboard & verification',
-      Icons.bar_chart, Color(0xFF009688), AppRoutes.dashboard),
+      Icons.bar_chart, Color(0xFF009688), AppRoutes.studentHome),
 ];
 
 class DashboardScreen extends StatelessWidget {
@@ -48,7 +47,7 @@ class DashboardScreen extends StatelessWidget {
             onSelected: (v) async {
               if (v == 'logout') {
                 await auth.logout();
-                if (context.mounted) context.go(AppRoutes.login);
+                if (context.mounted) Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (_) => false);
               }
             },
             itemBuilder: (_) => [
@@ -66,7 +65,11 @@ class DashboardScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+<<<<<<< HEAD
+            Text('Welcome, ${user?.fullName ?? "User"} 👋',
+=======
             Text('Welcome, ${user?.name ?? "User"} 👋',
+>>>>>>> master
                 style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             Text('Role: ${user?.role ?? ""}',
                 style: const TextStyle(color: Colors.grey, fontSize: 13)),
@@ -83,7 +86,7 @@ class DashboardScreen extends StatelessWidget {
                 itemBuilder: (context, i) {
                   final m = _modules[i];
                   return InkWell(
-                    onTap: () => context.go(m.route),
+                    onTap: () => Navigator.pushNamed(context, m.route),
                     borderRadius: BorderRadius.circular(12),
                     child: Container(
                       decoration: BoxDecoration(

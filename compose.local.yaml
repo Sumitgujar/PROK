@@ -1,0 +1,16 @@
+name: prok-foundation
+services:
+  mongo:
+    image: mongo:7.0@sha256:9854f7139445d766a9523571d6f047530c45547460ffcf8259eb2bf4264632ca
+    ports:
+      - "127.0.0.1:${PROK_MONGO_PORT:-28017}:27017"
+    volumes:
+      - development:/data/db
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping:1}).ok ? 0 : 1)"]
+      interval: 4s
+      timeout: 5s
+      retries: 12
+volumes:
+  development:

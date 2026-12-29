@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:prok_mobile/models/ai_chat_model.dart';
 import 'package:prok_mobile/providers/ai_chat_provider.dart';
@@ -17,7 +17,7 @@ class _Q extends State<AskProkScreen> {
     _ctrl.clear();
     await context.read<AiChatProvider>().sendQuestion(q);
     await Future.delayed(const Duration(milliseconds: 100));
-    if (_scroll.hasClients) _scroll.animateTo(_scroll.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+    if (mounted && _scroll.hasClients) _scroll.animateTo(_scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
   }
   @override Widget build(BuildContext context) {
     final p = context.watch<AiChatProvider>();
@@ -34,7 +34,7 @@ class _Q extends State<AskProkScreen> {
             actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
               ElevatedButton(onPressed: () => Navigator.pop(context, true), child: const Text('Clear'))]));
           if (ok == true && context.mounted) context.read<AiChatProvider>().clearConversation();
-        })]),
+        })],
       ),
       body: Column(children: [
         Container(width: double.infinity, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), color: ProkColors.primarySurface,
@@ -102,7 +102,7 @@ class _Bubble extends StatelessWidget {
               Wrap(spacing: 6, runSpacing: 6, children: message.response!.actions.take(3).map((a) =>
                 GestureDetector(onTap: () => Navigator.pushNamed(context, a.route),
                   child: Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                    decoration: BoxDecoration(color: ProkColors.primarySurface, borderRadius: ProkRadius.full, border: Border.all(color: ProkColors.primary.withOpacity(0.3))),
+                    decoration: BoxDecoration(color: ProkColors.primarySurface, borderRadius: ProkRadius.full, border: Border.all(color: ProkColors.primary.withValues(alpha: 0.3))),
                     child: Text(a.label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ProkColors.primary))))).toList()),
             ],
           ])),

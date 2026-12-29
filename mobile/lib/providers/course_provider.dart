@@ -1,5 +1,5 @@
 
-import "package:flutter/material.dart";
+import "package:flutter/foundation.dart";
 import "package:prok_mobile/models/course_model.dart";
 import "package:prok_mobile/services/api_service.dart";
 import "package:prok_mobile/providers/attendance_provider.dart";

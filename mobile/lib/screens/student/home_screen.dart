@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:prok_mobile/core/constants.dart';
 import 'package:prok_mobile/providers/auth_provider.dart';
@@ -99,7 +99,7 @@ class _H extends State<StudentHomeScreen> {
     child: Container(padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF1E3A8A), Color(0xFF2563EB)], begin: Alignment.topLeft, end: Alignment.bottomRight), borderRadius: ProkRadius.lg),
       child: Row(children: [
-        Container(width: 44, height: 44, decoration: BoxDecoration(color: Colors.white.withOpacity(0.15), borderRadius: ProkRadius.md),
+        Container(width: 44, height: 44, decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.15), borderRadius: ProkRadius.md),
           child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 22)),
         const SizedBox(width: 14),
         const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

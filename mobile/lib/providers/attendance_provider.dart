@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:prok_mobile/models/attendance_model.dart';
 import 'package:prok_mobile/services/api_service.dart';
 
@@ -12,6 +12,7 @@ class AttendanceProvider extends ChangeNotifier {
   List<Map<String, dynamic>> _courseHistory = [];
   ProviderState _state = ProviderState.initial;
   String? _error;
+  String? riskLevel;
 
   List<AttendanceSummary> get summary => _summary;
   List<Map<String, dynamic>> get teacherCourses => _teacherCourses;
@@ -32,6 +33,13 @@ class AttendanceProvider extends ChangeNotifier {
     try {
       final data = await _api.get('/attendance/student/summary');
       _summary = (data as List).map((e) => AttendanceSummary.fromJson(e as Map<String, dynamic>)).toList();
+      riskLevel = null;
+      try {
+        final risk = await _api.get('/intelligence/attendance/risk');
+        riskLevel = risk['risk_level'] as String?;
+      } on Exception {
+        // A failed prediction must not hide the actual attendance records.
+      }
       _state = ProviderState.loaded;
     } catch (e) { _state = ProviderState.error; _error = e.toString().replaceAll('Exception: ', ''); }
     notifyListeners();

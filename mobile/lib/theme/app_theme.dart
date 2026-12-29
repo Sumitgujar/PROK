@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProkColors {
   static const primary      = Color(0xFF1E3A8A);
@@ -96,7 +96,7 @@ class ProkTheme {
       errorBorder: OutlineInputBorder(borderRadius: ProkRadius.md, borderSide: const BorderSide(color: ProkColors.error)),
       focusedErrorBorder: OutlineInputBorder(borderRadius: ProkRadius.md, borderSide: const BorderSide(color: ProkColors.error, width: 1.5)),
     ),
-    tabBarTheme: const TabBarTheme(
+    tabBarTheme: const TabBarThemeData(
       labelColor: ProkColors.primary,
       unselectedLabelColor: ProkColors.neutral400,
       indicatorColor: ProkColors.primary,

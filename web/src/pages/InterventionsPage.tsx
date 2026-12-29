@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
 import { useNavigate } from "react-router-dom"
-import { api } from "../services/api"
 import { interventions, type InterventionInput } from "../services/interventions"
 import { adminApi } from "../services/admin"
 import { downloadCsv } from "../utils/exportCsv"
