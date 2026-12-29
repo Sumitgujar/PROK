@@ -1,4 +1,4 @@
-import 'package:prok_mobile/models/attendance_model.dart';
+import 'package:prok_mobile/widgets/stat_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:prok_mobile/theme/app_theme.dart';
@@ -12,11 +12,6 @@ class StudentAttendanceScreen extends StatefulWidget {
   @override
   State<StudentAttendanceScreen> createState() => _StudentAttendanceScreenState();
 }
-<<<<<<< HEAD
-class _A extends State<StudentAttendanceScreen> {
-  @override void initState() { super.initState(); Future.microtask(() => context.read<AttendanceProvider>().loadSummary()); }
-  @override Widget build(BuildContext context) {
-=======
 
 class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
   String _query = '';
@@ -30,7 +25,6 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
 
   @override
   Widget build(BuildContext context) {
->>>>>>> master
     final p = context.watch<AttendanceProvider>();
     final all = p.summary;
     final present = all.fold<int>(0, (sum, item) => sum + item.present);
@@ -48,45 +42,6 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
     }).toList()..sort((a, b) => a.percentage.compareTo(b.percentage));
 
     return Scaffold(
-<<<<<<< HEAD
-      appBar: AppBar(title: const Text('Attendance'),
-        actions: [IconButton(icon: const Icon(Icons.refresh_rounded, size: 20), onPressed: () => context.read<AttendanceProvider>().loadSummary())]),
-      body: p.state == ProviderState.loading ? const LoadingWidget(message: 'Loading...')
-        : p.state == ProviderState.error ? ErrorStateWidget(error: p.error ?? 'Error', onRetry: () => context.read<AttendanceProvider>().loadSummary())
-        : p.summary.isEmpty ? const EmptyStateWidget(title: 'No attendance data', icon: Icons.bar_chart_outlined)
-        : RefreshIndicator(color: ProkColors.primary, onRefresh: () => context.read<AttendanceProvider>().loadSummary(),
-          child: ListView(padding: const EdgeInsets.all(16), children: [
-            _overall(p), const SizedBox(height: 16), const SectionHeader(title: 'By Subject'), const SizedBox(height: 10),
-            ...p.summary.map(_sub),
-          ])));
-  }
-  Widget _overall(AttendanceProvider p) {
-    final pct = (p.summary.fold<int>(0, (sum, s) => sum + s.percentage) / p.summary.length).round();
-    final c = pct >= 75 ? ProkColors.success : pct >= 60 ? ProkColors.warning : ProkColors.error;
-    return ProkCard(child: Column(children: [
-      Row(children: [Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Overall', style: TextStyle(fontSize: 12, color: ProkColors.neutral400)),
-        Text('$pct%', style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, color: c)),
-      ]), const Spacer(), if (p.riskLevel != null) RiskBadge(level: p.riskLevel!)]),
-      const SizedBox(height: 12),
-      ClipRRect(borderRadius: ProkRadius.full, child: LinearProgressIndicator(value: pct / 100, minHeight: 8, backgroundColor: ProkColors.neutral200, valueColor: AlwaysStoppedAnimation(c))),
-    ]));
-  }
-  Widget _sub(AttendanceSummary s) {
-    final pct = s.percentage;
-    final c = pct >= 75 ? ProkColors.success : pct >= 60 ? ProkColors.warning : ProkColors.error;
-    return Padding(padding: const EdgeInsets.only(bottom: 8), child: ProkCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
-        Expanded(child: Text(s.courseTitle, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: ProkColors.neutral900))),
-        Text('$pct%', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c)),
-      ]),
-      Text(s.courseCode, style: const TextStyle(fontSize: 12, color: ProkColors.neutral400)),
-      const SizedBox(height: 8),
-      ClipRRect(borderRadius: ProkRadius.full, child: LinearProgressIndicator(value: pct / 100, minHeight: 5, backgroundColor: ProkColors.neutral200, valueColor: AlwaysStoppedAnimation(c))),
-      const SizedBox(height: 4),
-      Text('${s.present}/${s.totalSessions} classes', style: const TextStyle(fontSize: 11, color: ProkColors.neutral400)),
-    ])));
-=======
       appBar: AppBar(
         title: const Text('Attendance'),
         actions: [IconButton(
@@ -172,7 +127,6 @@ class _StudentAttendanceScreenState extends State<StudentAttendanceScreen> {
                   ),
                 ),
     );
->>>>>>> master
   }
 }
 
@@ -205,7 +159,7 @@ class _OverallCard extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text('$attended attended out of $total recorded course sessions',
-            style: const TextStyle(fontSize: 12, color: ProkColors.neutral500)),
+            style: const TextStyle(fontSize: 12, color: ProkColors.neutral600)),
       ],
     ));
   }
@@ -264,7 +218,7 @@ class _Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-    decoration: BoxDecoration(color: color.withOpacity(0.09), borderRadius: ProkRadius.full),
+    decoration: BoxDecoration(color: color.withValues(alpha: 0.09), borderRadius: ProkRadius.full),
     child: Text(label, style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w700)),
   );
 }
