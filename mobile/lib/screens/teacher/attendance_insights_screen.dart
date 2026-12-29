@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prok_mobile/theme/app_theme.dart';
 import 'package:prok_mobile/services/api_service.dart';
 import 'package:prok_mobile/widgets/loading_widget.dart';
@@ -14,7 +14,7 @@ class _AI extends State<AttendanceInsightsScreen> {
   @override void initState() { super.initState(); Future.microtask(_load); }
   Future<void> _load() async {
     setState(() { _loading = true; _error = null; });
-    try { final d = await ApiService().get('/attendance/teacher/classes'); _courses = (d['courses'] ?? d['sessions'] ?? []) as List; setState(() => _loading = false); }
+    try { final d = await ApiService().get('/attendance/teacher/courses'); _courses = d as List; setState(() => _loading = false); }
     catch (e) { setState(() { _loading = false; _error = e.toString().replaceAll('Exception: ', ''); }); }
   }
   @override Widget build(BuildContext context) => Scaffold(
@@ -40,7 +40,7 @@ class _CCState extends State<_CourseCard> {
     setState(() => _fetching = true);
     try {
       final cid = widget.course['course_id'] ?? widget.course['id'] ?? '';
-      final d = await ApiService().get('/intelligence/course/\$cid/at-risk');
+      final d = await ApiService().get('/intelligence/course/$cid/at-risk');
       _atRisk = (d['at_risk_students'] ?? []) as List; _loaded = true;
     } catch (_) {}
     if (mounted) setState(() => _fetching = false);
@@ -54,7 +54,7 @@ class _CCState extends State<_CourseCard> {
           Text(widget.course['course_title'] ?? widget.course['course_code'] ?? '', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: ProkColors.neutral900)),
           Text(widget.course['course_code'] ?? '', style: const TextStyle(fontSize: 12, color: ProkColors.neutral400)),
         ])),
-        Text('\$avg%', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c)),
+        Text('$avg%', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c)),
       ]),
       const SizedBox(height: 8),
       ClipRRect(borderRadius: ProkRadius.full, child: LinearProgressIndicator(value: avg / 100, minHeight: 5, backgroundColor: ProkColors.neutral200, valueColor: AlwaysStoppedAnimation(c))),
@@ -69,7 +69,7 @@ class _CCState extends State<_CourseCard> {
           child: Row(children: [
             RiskBadge(level: s['risk_level'] ?? 'MEDIUM'), const SizedBox(width: 8),
             Expanded(child: Text(s['student_name'] ?? s['student_id'] ?? '', style: const TextStyle(fontSize: 13, color: ProkColors.neutral800))),
-            Text('\${s['overall_attendance'] ?? 0}%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ProkColors.neutral600)),
+            Text('${s['overall_attendance'] ?? 0}%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ProkColors.neutral600)),
           ]))),
       ],
     ])));

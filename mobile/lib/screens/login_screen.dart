@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:prok_mobile/core/constants.dart';
 import 'package:prok_mobile/providers/auth_provider.dart';
@@ -43,7 +43,7 @@ class _L extends State<LoginScreen> {
         const SizedBox(height: 6),
         TextFormField(controller: _e, keyboardType: TextInputType.emailAddress, textInputAction: TextInputAction.next,
           validator: (v) => (v == null || v.isEmpty) ? 'Enter your email' : null,
-          decoration: const InputDecoration(hintText: 'student@prok.edu')),
+          decoration: const InputDecoration(hintText: 'College email')),
         const SizedBox(height: 16),
         const Text('Password', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: ProkColors.neutral800)),
         const SizedBox(height: 6),
@@ -63,7 +63,6 @@ class _L extends State<LoginScreen> {
         ElevatedButton(onPressed: _loading ? null : _login,
           child: _loading ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Text('Sign In')),
         const SizedBox(height: 16),
-        Center(child: Text('Demo: student@prok.edu / student123', style: TextStyle(fontSize: 11, color: ProkColors.neutral400.withOpacity(0.8)))),
       ])),
     )),
   );

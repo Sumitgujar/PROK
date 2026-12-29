@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:prok_mobile/core/constants.dart';
 import 'package:prok_mobile/providers/auth_provider.dart';
@@ -41,11 +41,11 @@ class _H extends State<StudentHomeScreen> {
               const SectionHeader(title: 'Overview'), const SizedBox(height: 10),
               Row(children: [
                 Expanded(child: StatCard(label: 'Documents', icon: Icons.folder_outlined, color: ProkColors.success,
-                  value: '\${_data?["documents"]?["verified"] ?? 0}/\${_data?["documents"]?["total"] ?? 0}', sub: 'verified',
+                  value: '${_data?["documents"]?["verified"] ?? 0}/${_data?["documents"]?["total"] ?? 0}', sub: 'verified',
                   onTap: () => Navigator.pushNamed(context, AppRoutes.studentDocuments))),
                 const SizedBox(width: 10),
                 Expanded(child: StatCard(label: 'Scholarships', icon: Icons.school_outlined, color: ProkColors.warning,
-                  value: '\${_data?["scholarships"]?["available"] ?? 0}', sub: 'available',
+                  value: '${_data?["scholarships"]?["available"] ?? 0}', sub: 'available',
                   onTap: () => Navigator.pushNamed(context, AppRoutes.studentScholarships))),
               ]),
             ])),
@@ -85,7 +85,7 @@ class _H extends State<StudentHomeScreen> {
           Row(children: [
             const Text('Overall Attendance', style: TextStyle(fontSize: 13, color: ProkColors.neutral600, fontWeight: FontWeight.w500)),
             const Spacer(),
-            Text('\$att%', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: c)),
+            Text('$att%', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: c)),
           ]),
           const SizedBox(height: 10),
           ClipRRect(borderRadius: ProkRadius.full, child: LinearProgressIndicator(value: att / 100, minHeight: 6, backgroundColor: ProkColors.neutral200, valueColor: AlwaysStoppedAnimation(c))),
@@ -99,7 +99,7 @@ class _H extends State<StudentHomeScreen> {
     child: Container(padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF1E3A8A), Color(0xFF2563EB)], begin: Alignment.topLeft, end: Alignment.bottomRight), borderRadius: ProkRadius.lg),
       child: Row(children: [
-        Container(width: 44, height: 44, decoration: BoxDecoration(color: Colors.white.withOpacity(0.15), borderRadius: ProkRadius.md),
+        Container(width: 44, height: 44, decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.15), borderRadius: ProkRadius.md),
           child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 22)),
         const SizedBox(width: 14),
         const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
